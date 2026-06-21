@@ -1,0 +1,302 @@
+:root {
+  --red: #fa1c12;
+  --black: #090909;
+  --muted: #767676;
+  --line: #dfdfdf;
+  --page: #ffffff;
+  --outside: #f3f3f3;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--outside);
+  color: var(--black);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--red); }
+
+.site-shell {
+  width: min(100%, 1136px);
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--page);
+}
+
+.site-header { background: #fff; }
+
+.topbar {
+  height: 93px;
+  padding: 0 26px;
+  position: relative;
+  background: var(--red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topbar::after {
+  content: "";
+  position: absolute;
+  right: 58px;
+  bottom: -11px;
+  width: 56px;
+  height: 20px;
+  background: var(--red);
+  clip-path: polygon(0 0, 82% 0, 100% 55%, 100% 100%, 16% 100%);
+}
+
+.date {
+  position: absolute;
+  left: 26px;
+  bottom: 24px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.logo {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1;
+  letter-spacing: -4px;
+  font-weight: 900;
+}
+
+.main-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  min-height: 55px;
+  padding: 0 26px;
+  border-bottom: 1px solid #ececec;
+}
+
+.main-nav a {
+  display: grid;
+  place-items: center;
+  min-height: 55px;
+  position: relative;
+  font-family: 'Arial Narrow', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.main-nav a + a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  height: 22px;
+  width: 1px;
+  background: #ddd;
+}
+
+.main-nav a.active,
+.main-nav a:focus-visible { color: var(--red); }
+
+.content {
+  padding: 18px 26px 0;
+}
+
+.category-section {
+  padding: 18px 0 23px;
+  border-top: 1px solid var(--line);
+}
+
+.category-section:first-child { border-top: 0; }
+
+.section-title,
+.article-category {
+  margin: 0 0 10px;
+  color: var(--red);
+  font-family: 'Arial Narrow', Arial, sans-serif;
+  font-size: 19px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.news-card { min-width: 0; }
+
+.news-card a { display: block; }
+
+.news-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5 / 1;
+  object-fit: cover;
+  background: #e5e5e5;
+}
+
+.news-card h2 {
+  margin: 8px 0 0;
+  font-family: 'Arial Narrow', Impact, Arial, sans-serif;
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 0.95;
+  letter-spacing: -0.5px;
+  font-weight: 900;
+}
+
+.news-card .meta {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.site-footer {
+  min-height: 78px;
+  margin-top: 0;
+  padding: 25px 26px 12px;
+  border-top: 1px solid #eee;
+  color: #666;
+  font-size: 11px;
+}
+
+/* Article page */
+.article-page { padding: 16px 18px 0; }
+.article-inner { max-width: 856px; margin: 0 auto; }
+
+.article-head { padding: 0 0 14px; }
+.article-head .article-category { margin-bottom: 10px; }
+.article-head h1 {
+  margin: 0;
+  max-width: 810px;
+  font-family: 'Arial Narrow', Impact, Arial, sans-serif;
+  font-size: clamp(31px, 3vw, 43px);
+  line-height: 0.98;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.article-date {
+  margin: 12px 0 0;
+  color: #5e5e5e;
+  font-size: 12px;
+}
+
+.article-hero {
+  display: block;
+  width: 100%;
+  max-height: 470px;
+  object-fit: cover;
+}
+
+.article-label {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 14px;
+  color: white;
+  background: var(--red);
+  font-family: 'Arial Narrow', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.article-body {
+  width: min(100%, 820px);
+  padding: 14px 0 30px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.article-body p { margin: 0 0 17px; }
+.article-body p:first-child::first-letter {
+  float: left;
+  margin: 0 7px 0 0;
+  font-size: 55px;
+  line-height: 0.82;
+  font-weight: 700;
+}
+
+.article-aside {
+  margin: 24px 0;
+  padding: 15px 18px;
+  border-left: 4px solid var(--red);
+  background: #f5f5f5;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Administration page */
+.admin-intro { max-width: 760px; padding: 30px 0 42px; }
+.admin-intro h1,
+.form-heading {
+  margin: 0 0 10px;
+  font-family: 'Arial Narrow', Impact, Arial, sans-serif;
+  font-size: 35px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.admin-intro p { max-width: 650px; font-size: 15px; line-height: 1.5; }
+
+.admin-form {
+  max-width: 620px;
+  margin-top: 25px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: #fafafa;
+}
+
+.form-row { margin-bottom: 17px; }
+.form-row label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.form-row input,
+.form-row textarea,
+.form-row select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bfbfbf;
+  background: #fff;
+  font: inherit;
+}
+.form-row textarea { min-height: 120px; resize: vertical; }
+.form-check { display: flex; align-items: center; gap: 8px; }
+.form-check input { width: auto; }
+.form-actions { display: flex; gap: 10px; }
+.button {
+  padding: 11px 16px;
+  border: 0;
+  background: var(--red);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+.button.secondary { background: #222; }
+
+@media (max-width: 740px) {
+  .topbar { height: 76px; }
+  .date { display: none; }
+  .logo { font-size: 46px; }
+  .main-nav { padding: 0; }
+  .main-nav a { font-size: 14px; }
+  .content { padding: 15px 16px 0; }
+  .card-grid { grid-template-columns: 1fr; gap: 20px; }
+  .news-card { display: grid; grid-template-columns: 42% 1fr; gap: 12px; align-items: start; }
+  .news-card h2 { margin: 0; font-size: 21px; }
+  .news-card .meta { grid-column: 2; margin-top: -8px; }
+  .article-page { padding: 15px 16px 0; }
+  .article-head h1 { font-size: 30px; }
+  .article-body { font-size: 16px; }
+}

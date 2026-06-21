@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newsweek – Administracija</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="topbar"><p class="date">Sat, May 18, 2019</p><p class="logo">Newsweek.</p></div>
+      <nav class="main-nav" aria-label="Glavna navigacija">
+        <a href="index.html">Home</a><a href="us.html">U.S.</a><a href="world.html">World</a><a class="active" href="administracija.html">Administracija</a>
+      </nav>
+    </header>
+    <main class="content">
+      <section class="admin-intro">
+        <h1>Administracija</h1>
+        <p>Statična HTML verzija administracijske stranice. Forma je napravljena kao dio projekta, ali ne sprema podatke bez PHP-a i baze podataka.</p>
+        <form class="admin-form" action="#" method="post">
+          <h2 class="form-heading">Nova vijest</h2>
+          <div class="form-row"><label for="title">Naslov vijesti</label><input id="title" name="title" type="text" required></div>
+          <div class="form-row"><label for="summary">Kratki sadržaj</label><textarea id="summary" name="summary"></textarea></div>
+          <div class="form-row"><label for="content-text">Sadržaj vijesti</label><textarea id="content-text" name="content"></textarea></div>
+          <div class="form-row"><label for="category">Kategorija</label><select id="category" name="category"><option>U.S.</option><option>World</option></select></div>
+          <div class="form-row"><label for="picture">Slika</label><input id="picture" name="picture" type="file" accept="image/*"></div>
+          <div class="form-row form-check"><input id="archive" name="archive" type="checkbox"><label for="archive">Spremiti u arhivu</label></div>
+          <div class="form-actions"><button class="button" type="submit">Prihvati</button><button class="button secondary" type="reset">Poništi</button></div>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">© 2019 NEWSWEEK · Nikola Jončić · nikola.joncic@example.com</footer>
+  </div>
+</body>
+</html>

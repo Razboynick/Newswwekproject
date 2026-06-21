@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unos vijesti - Newsweek</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="site-shell">
+    <header class="site-header">
+        <div class="brand-bar">
+            <p class="edition-date">Sat, May 18, 2019</p>
+            <a class="brand" href="index.php">Newsweek<span>.</span></a>
+        </div>
+        <nav class="main-nav" aria-label="Glavna navigacija">
+            <a href="index.php">Home</a>
+            <a href="kategorija.php?category=us">U.S.</a>
+            <a href="kategorija.php?category=world">World</a>
+            <a href="kategorija.php?category=culture">Kultura</a>
+            <a class="active" href="unos.php">Unos vijesti</a>
+            <a href="administrator.php">Administracija</a>
+        </nav>
+    </header>
+    <main class="main-content">
+        <section class="form-section" aria-labelledby="form-title-static">
+            <p class="article-category">II. faza projekta</p>
+            <h1 id="form-title-static">Unos nove vijesti</h1>
+            <form class="news-form" action="skripta.php" method="POST" enctype="multipart/form-data">
+                <div class="form-item">
+                    <label for="title">Naslov vijesti</label>
+                    <input type="text" id="title" name="title" maxlength="255" required autofocus>
+                </div>
+                <div class="form-item">
+                    <label for="author">Autor</label>
+                    <input type="text" id="author" name="author" maxlength="100" value="Redakcija" required>
+                </div>
+                <div class="form-item">
+                    <label for="about">Kratki sadržaj vijesti</label>
+                    <textarea id="about" name="about" rows="4" maxlength="500" required></textarea>
+                </div>
+                <div class="form-item">
+                    <label for="content">Sadržaj vijesti</label>
+                    <textarea id="content" name="content" rows="12" required></textarea>
+                </div>
+                <div class="form-item">
+                    <label for="category">Kategorija vijesti</label>
+                    <select id="category" name="category" required>
+                        <option value="us">U.S.</option>
+                        <option value="world" selected>World</option>
+                        <option value="culture">Kultura</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label for="pphoto">Slika</label>
+                    <input type="file" id="pphoto" name="pphoto" accept="image/jpeg,image/png,image/gif,image/webp" required>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="archive" name="archive" value="1">
+                    <label for="archive">Spremi vijest u arhivu</label>
+                </div>
+                <div class="form-actions">
+                    <button type="reset" class="button button-secondary">Poništi</button>
+                    <button type="submit" class="button">Prihvati</button>
+                </div>
+            </form>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>&copy; 2026 NEWSWEEK PROJEKT</p>
+        <p>Nikola Jončić · <a href="mailto:nikola.joncic@projekt.hr">nikola.joncic@projekt.hr</a></p>
+    </footer>
+</div>
+</body>
+</html>
